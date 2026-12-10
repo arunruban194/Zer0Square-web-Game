@@ -4,22 +4,22 @@
 <head>
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <title>Zer0Square</title>
+   <title>ZeroSquare</title>
 
    <!-- Open Graph -->
-   <meta property="og:title" content="Zer0Square Game" />
-   <meta property="og:description" content="A number-sorting puzzle game. Arrange tiles before 0 returns to its position!" />
-   <meta property="og:image" content="assets/z0s.png" />
+   <meta property="og:title" content="ZeroSquare" />
+   <meta property="og:description" content="A number-sorting puzzle game. Arrange tiles before 0 returns to its position, alone or in a race with a friend!" />
+   <meta property="og:image" content="assets/zerosquare.png" />
    <meta property="og:type" content="website" />
 
-   <link rel="icon" href="assets/z0s.png" />
+   <link rel="icon" href="assets/zerosquare.png" />
    <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
 
    <!-- ===== Title Bar (always visible) ===== -->
-   <header class="title-bar">&#128293; Zer0Square Game &#128293;</header>
+   <header class="title-bar">&#128293; ZeroSquare &#128293;</header>
 
    <!-- ===== Home View: Level Select ===== -->
    <main id="view-home" class="view">
@@ -81,6 +81,16 @@
          </div>
       </div>
 
+      <!-- Online: race a friend with a room code -->
+      <h2 class="level-select-heading custom-heading">Play with a friend</h2>
+      <div class="custom-levels">
+         <div class="custom-card">
+            <h3>Online race</h3>
+            <p class="custom-desc">Same board, first to sort it wins</p>
+            <a class="btn-play-custom" href="#/online">Play with a friend</a>
+         </div>
+      </div>
+
       <footer class="footer">
          <a href="https://www.linkedin.com/in/arun-ruban-sj-048221191" target="_blank" rel="noopener noreferrer">
             <img src="assets/Ln.png" alt="LinkedIn" />
@@ -125,6 +135,95 @@
       </footer>
    </section>
 
+   <!-- ===== Online View: race a friend ===== -->
+   <section id="view-online" class="view hidden">
+      <nav class="toolbar">
+         <button id="btn-online-back" type="button">&#8592; Back</button>
+      </nav>
+
+      <!-- Create or join -->
+      <div id="online-start" class="online-panel">
+         <div class="custom-levels">
+            <div class="custom-card">
+               <h3>Create a room</h3>
+               <p class="custom-desc">Pick the race, then share the code</p>
+               <div class="online-row">
+                  <label for="online-rule">Rule:</label>
+                  <select id="online-rule">
+                     <option value="1">Free</option>
+                     <option value="2">Near</option>
+                     <option value="3">Strict</option>
+                  </select>
+               </div>
+               <div class="online-row">
+                  <label for="online-size">Grid size:</label>
+                  <select id="online-size">
+                     <option value="3">3 &times; 3</option>
+                     <option value="4" selected>4 &times; 4</option>
+                  </select>
+               </div>
+               <button id="btn-create" class="btn-play-custom" type="button">Create</button>
+            </div>
+            <div class="custom-card">
+               <h3>Join a room</h3>
+               <p class="custom-desc">Enter your friend's code</p>
+               <div class="online-row">
+                  <label for="join-code">Code:</label>
+                  <input id="join-code" class="join-code" type="text" maxlength="6" autocomplete="off"
+                     autocapitalize="characters" spellcheck="false" placeholder="ABC234" />
+               </div>
+               <button id="btn-join" class="btn-play-custom" type="button">Join</button>
+            </div>
+         </div>
+         <p id="online-start-status" class="online-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Waiting room -->
+      <div id="online-room" class="online-panel hidden">
+         <div class="custom-card online-room-card">
+            <h3>Room code</h3>
+            <div class="room-code-row">
+               <span id="room-code" class="room-code"></span>
+               <button id="btn-copy-code" class="btn-copy" type="button" aria-label="Copy the code">Copy</button>
+            </div>
+            <p id="room-setup" class="custom-desc"></p>
+            <p class="players"><span>You: <strong id="you-name"></strong></span>
+               <span>Friend: <strong id="rival-name"></strong></span></p>
+            <button id="btn-ready" class="btn-play-custom" type="button">Ready</button>
+         </div>
+         <p id="room-status" class="online-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Race -->
+      <div id="online-race" class="online-panel hidden">
+         <div class="game-controls">
+            <span id="race-setup" class="level-badge"></span>
+         </div>
+         <p id="race-rival" class="race-rival" role="status" aria-live="polite"></p>
+         <div class="race-board-wrap">
+            <div id="race-board" class="board-container"></div>
+            <div id="race-countdown" class="race-countdown hidden" aria-live="assertive"></div>
+         </div>
+         <div class="timer" id="race-timer">00:00:00</div>
+      </div>
+
+      <!-- Result -->
+      <div id="online-result" class="online-panel hidden">
+         <div id="online-result-box" class="result-container">
+            <h2 id="result-title"></h2>
+            <p id="result-text"></p>
+            <div id="result-time" class="timer-result"></div>
+            <div>
+               <button id="btn-rematch" class="btn-replay" type="button">Rematch</button>
+               <button id="btn-online-leave" class="btn-home" type="button">Leave</button>
+            </div>
+            <p id="result-status" class="online-status" role="status" aria-live="polite"></p>
+         </div>
+      </div>
+
+      <div id="online-toast" class="online-toast" role="status" aria-live="polite"></div>
+   </section>
+
    <!-- ===== Info panel (HowTo / About / Help) ===== -->
    <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
       <h2 id="info-title">Help</h2>
@@ -138,11 +237,13 @@
    <script src="js/levels.js"></script>
    <script src="js/rules.js"></script>
    <script src="js/game.js"></script>
+   <script src="js/online.js"></script>
    <script>
       // Register routes
-      Router.on("/", () => Game.showHome());
-      Router.on("/level/:n/:size", (params) => Game.startLevel(params.n, params.size));
-      Router.on("/level/:n", (params) => Game.startLevel(params.n));
+      Router.on("/", () => { Online.hide(); Game.showHome(); });
+      Router.on("/level/:n/:size", (params) => { Online.hide(); Game.startLevel(params.n, params.size); });
+      Router.on("/level/:n", (params) => { Online.hide(); Game.startLevel(params.n); });
+      Router.on("/online", () => Online.show());
 
       // Boot
       Router.start();
